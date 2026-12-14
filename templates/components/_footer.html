@@ -1,0 +1,52 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="stack-sm">
+        <span class="kicker" style="margin-bottom:0;">Fictional Demonstration Institution</span>
+        <h2 style="font-size:var(--text-xl);margin-bottom:var(--space-2);">{{ site_settings.institution_name }}</h2>
+        <p class="muted" style="font-size:var(--text-sm);">{{ site_settings.tagline }}</p>
+        <p class="muted" style="font-size:var(--text-xs);margin-bottom:0;">
+          <strong>Demo Campus:</strong> {{ site_settings.demo_address_line }} ({{ site_settings.demo_city_region }})<br>
+          <strong>Demo Phone:</strong> <a href="tel:{{ site_settings.demo_phone_href }}">{{ site_settings.demo_phone_display }}</a><br>
+          <strong>Demo Email:</strong> <a href="mailto:{{ site_settings.demo_email }}">{{ site_settings.demo_email }}</a><br>
+          <strong>Hours:</strong> {{ site_settings.working_hours }}
+        </p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Programmes</h3>
+        <ul class="footer-links">
+          <li><a href="{% url 'core:courses' %}?programme=foundation">Foundation (Class 9–10)</a></li>
+          <li><a href="{% url 'core:courses' %}?programme=class_11_12">Senior Secondary (11–12)</a></li>
+          <li><a href="{% url 'core:courses' %}?programme=jee">JEE Main &amp; Advanced</a></li>
+          <li><a href="{% url 'core:prospectus_download' %}" data-analytics-event="brochure_download">Download 2026 Prospectus (PDF)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Institution</h3>
+        <ul class="footer-links">
+          <li><a href="{% url 'core:about' %}">Academic Philosophy</a></li>
+          <li><a href="{% url 'core:faculty' %}">Faculty Directory (Demo)</a></li>
+          <li><a href="{% url 'core:results' %}">Illustrative Results Ledger</a></li>
+          <li><a href="{% url 'core:contact' %}">Admissions &amp; Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Legal Templates</h3>
+        <ul class="footer-links">
+          <li><a href="{% url 'core:privacy_policy' %}">Privacy Policy (Template)</a></li>
+          <li><a href="{% url 'core:terms' %}">Terms &amp; Conditions (Template)</a></li>
+          <li><a href="{% url 'core:cookie_policy' %}">Cookie Policy &amp; Preferences</a></li>
+          <li><a href="{% url 'core:refund_policy' %}">Refund Policy (Draft Template)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 {{ site_settings.institution_name }} — Software Prototype &amp; Demonstration Data Only.</span>
+      <span class="mono">No real students, faculty, or results are represented.</span>
+    </div>
+  </div>
+</footer>

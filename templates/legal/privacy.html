@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section section--compact section--surface">
+  <div class="container">
+    <span class="kicker">Demo Template · Legal Review Required</span>
+    <h1>Privacy Policy (Demonstration Template)</h1>
+    <p class="mono muted" style="font-size:var(--text-xs);margin-bottom:0;">
+      Template Version: {{ site_settings.policy_version }} · Not legal advice or compliance certification.
+    </p>
+  </div>
+</section>
+
+<section class="section section--last">
+  <div class="container legal-prose">
+    <div class="status-banner" role="note" style="margin-bottom:var(--space-6);">
+      <strong>LEGAL REVIEW NOTICE:</strong> This Privacy Policy is a prototype draft prepared for software demonstration. It does not constitute legal advice and does not claim automatic compliance with India's Digital Personal Data Protection (DPDP) Act or any other statute. Qualified legal counsel must review and adapt this text before public deployment.
+    </div>
+
+    <h2>1. Data Minimization &amp; Purpose Limitation</h2>
+    <p>
+      The two-step admissions enquiry workflow collects only the fields needed to record an academic counselling request: student name, parent or guardian contact number, selected programme, optional class/mode preference, optional email address, and optional message. No unnecessary personal documents or financial identifiers are collected.
+    </p>
+
+    <h2>2. Guardian Consent for Minors</h2>
+    <p>
+      Because foundation and school coaching inquiries often concern learners under 18 years of age, the enquiry intake requires explicit confirmation by a parent or legal guardian (or an adult applicant) before Step 1 data is stored. Minors must not submit personal information independently without parental or guardian authorization.
+    </p>
+
+    <h2>3. Storage, Email &amp; Spreadsheet Integrations</h2>
+    <ul>
+      <li>Enquiry records are stored in PostgreSQL along with consent timestamp and policy version metadata.</li>
+      <li>Optional notification emails use local console output in development mode and environment-configured SMTP in production.</li>
+      <li>Optional Google Sheets synchronization operates in safe dry-run mode unless credentials are explicitly configured on the server; credentials are never exposed to client browsers.</li>
+    </ul>
+
+    <h2>4. Retention, Deletion &amp; Grievance Workflow (Template)</h2>
+    <p>
+      In a live institutional deployment, enquiry records should be retained only for the relevant admissions cycle or statutory period and deleted upon verified withdrawal or completion. Demonstration enquiries or deletion requests may be directed to the placeholder contact below:
+    </p>
+    <p class="mono" style="font-size:var(--text-sm);">
+      Demo Grievance Contact: {{ site_settings.demo_email }} · {{ site_settings.demo_phone_display }}
+    </p>
+  </div>
+</section>
+{% endblock %}

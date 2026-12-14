@@ -1,0 +1,168 @@
+<div class="editorial-box" id="admissions-enquiry">
+  <span class="kicker">Two-Step Admissions Enquiry (Demo)</span>
+  <h2 style="font-size:var(--text-2xl);margin-bottom:var(--space-2);">Request Academic Counselling</h2>
+  <p class="muted" style="font-size:var(--text-sm);margin-bottom:var(--space-4);">
+    Submitting this prototype form writes to the local demonstration PostgreSQL database. No external SMS or phone call will be triggered.
+  </p>
+
+  <div class="step-indicator" aria-label="Enquiry steps">
+    <span id="lead-step1-indicator" class="step-indicator__item step-indicator__item--active">01 · Guardian &amp; Programme</span>
+    <span id="lead-step2-indicator" class="step-indicator__item">02 · Class &amp; Learning Mode</span>
+  </div>
+
+  <div id="lead-form-status" class="status-banner" role="status" aria-live="polite" hidden style="margin-bottom:var(--space-4);"></div>
+
+  <form id="lead-step1-form" action="{% url 'core:lead_step1_api' %}" method="post" novalidate class="form-grid">
+    {% csrf_token %}
+    <input type="hidden" name="form_ts" value="{{ lead_form_ts }}">
+    <input type="hidden" name="utm_source" value="">
+    <input type="hidden" name="utm_medium" value="">
+    <input type="hidden" name="utm_campaign" value="">
+    <input type="hidden" name="source_page" value="">
+
+    <!-- Honeypot inaccessible to legitimate keyboard and assistive technology users -->
+    <div class="hp-field" aria-hidden="true">
+      <label for="id_hp_website">Leave this field blank</label>
+      <input id="id_hp_website" type="text" name="website" value="" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="id_student_name">Student Full Name <span aria-hidden="true">*</span></label>
+      <input
+        id="id_student_name"
+        class="field__input"
+        type="text"
+        name="student_name"
+        maxlength="120"
+        required
+        autocomplete="name"
+        aria-describedby="err_student_name"
+      >
+      <span id="err_student_name" class="field__error" data-error-for="student_name"></span>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="id_guardian_phone">Parent / Guardian Mobile Number (India) <span aria-hidden="true">*</span></label>
+      <input
+        id="id_guardian_phone"
+        class="field__input"
+        type="tel"
+        name="guardian_phone"
+        maxlength="20"
+        placeholder="e.g., +91 98765 43210 (Demo)"
+        required
+        autocomplete="tel"
+        aria-describedby="hint_guardian_phone err_guardian_phone"
+      >
+      <span id="hint_guardian_phone" class="field__hint">10-digit Indian mobile number starting with 6–9.</span>
+      <span id="err_guardian_phone" class="field__error" data-error-for="guardian_phone"></span>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="id_course_interest">Programme of Interest <span aria-hidden="true">*</span></label>
+      <select
+        id="id_course_interest"
+        class="field__select"
+        name="course_interest"
+        required
+        aria-describedby="err_course_interest"
+      >
+        <option value="">Select a demonstration programme…</option>
+        {% for course in lead_courses %}
+        <option value="{{ course.pk }}" {% if lead_selected_course_id == course.pk|stringformat:"s" %}selected{% endif %}>
+          {{ course.title }} ({{ course.get_mode_display }})
+        </option>
+        {% endfor %}
+      </select>
+      <span id="err_course_interest" class="field__error" data-error-for="course_interest"></span>
+    </div>
+
+    <div class="field">
+      <label class="checkbox-field" for="id_consent_confirmed">
+        <input
+          id="id_consent_confirmed"
+          type="checkbox"
+          name="consent_confirmed"
+          value="true"
+          required
+          aria-describedby="err_consent_confirmed"
+        >
+        <span>
+          As the parent or legal guardian (or an adult applicant), I authorize {{ site_settings.institution_name }} (Demo) to record and review these enquiry details for admission counselling contact in accordance with the
+          <a href="{% url 'core:privacy_policy' %}">Privacy Policy</a>. Minors must not submit personal details independently without guardian authorization.
+        </span>
+      </label>
+      <span id="err_consent_confirmed" class="field__error" data-error-for="consent_confirmed"></span>
+    </div>
+
+    <div>
+      <button type="submit" class="btn btn--primary">Continue to Step 2</button>
+    </div>
+  </form>
+
+  <form id="lead-step2-form" action="{% url 'core:lead_step2_api' %}" method="post" novalidate hidden class="form-grid">
+    {% csrf_token %}
+    <input type="hidden" name="lead_token" value="">
+
+    <div class="field">
+      <label class="field__label" for="id_student_class">Current Academic Class <span aria-hidden="true">*</span></label>
+      <select id="id_student_class" class="field__select" name="student_class" required aria-describedby="err_student_class">
+        <option value="">Select class…</option>
+        {% for val, label in lead_class_choices %}
+        <option value="{{ val }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+      <span id="err_student_class" class="field__error" data-error-for="student_class"></span>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="id_preferred_mode">Preferred Learning Mode <span aria-hidden="true">*</span></label>
+      <select id="id_preferred_mode" class="field__select" name="preferred_mode" required aria-describedby="err_preferred_mode">
+        <option value="">Select learning mode…</option>
+        {% for val, label in lead_mode_choices %}
+        <option value="{{ val }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+      <span id="err_preferred_mode" class="field__error" data-error-for="preferred_mode"></span>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="id_email">Parent / Guardian Email (Optional)</label>
+      <input
+        id="id_email"
+        class="field__input"
+        type="email"
+        name="email"
+        maxlength="254"
+        autocomplete="email"
+        aria-describedby="err_email"
+      >
+      <span id="err_email" class="field__error" data-error-for="email"></span>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="id_message">Academic Notes or Questions (Optional)</label>
+      <textarea
+        id="id_message"
+        class="field__textarea"
+        name="message"
+        rows="3"
+        maxlength="1000"
+        aria-describedby="err_message"
+      ></textarea>
+      <span id="err_message" class="field__error" data-error-for="message"></span>
+    </div>
+
+    <div>
+      <button type="submit" class="btn btn--primary">Complete Enquiry</button>
+    </div>
+  </form>
+
+  <div id="lead-completion-panel" hidden class="stack-sm">
+    <p class="mono" style="font-size:var(--text-xs);">DEMO REFERENCE: <strong id="lead-completion-ref"></strong></p>
+    <p style="margin-bottom:0;">
+      Your demonstration enquiry is complete. You can inspect it in Django Admin under Leads or download the
+      <a href="{% url 'core:prospectus_download' %}" data-analytics-event="brochure_download">2026 Demo Prospectus (PDF)</a>.
+    </p>
+  </div>
+</div>

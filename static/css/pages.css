@@ -1,0 +1,196 @@
+/* Meridian Academy — Page-Specific Editorial Compositions */
+
+.hero {
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.hero__lead {
+  font-size: var(--text-lg);
+  color: var(--ink-secondary);
+  max-width: 54ch;
+  margin-bottom: var(--space-6);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.hero__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--hairline);
+}
+
+.hero__fact-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hero__fact-value {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  color: var(--ink-primary);
+}
+
+.figure-plate {
+  margin: 0;
+  border: 1px solid var(--hairline);
+  background-color: var(--surface-secondary);
+}
+
+.figure-plate__caption {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+/* Programme Catalogue Grid & Filter Bar */
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  gap: var(--space-4);
+  align-items: end;
+  padding: var(--space-5);
+  border: 1px solid var(--accent-blue);
+  background-color: var(--surface-secondary);
+  margin-bottom: var(--space-6);
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--hairline);
+  padding: var(--space-6);
+  background-color: var(--canvas);
+}
+
+.course-card[hidden] {
+  display: none;
+}
+
+.course-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.course-card__footer {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Faculty 4:5 Portrait Cards */
+.faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.faculty-card {
+  border: 1px solid var(--hairline);
+  background-color: var(--canvas);
+}
+
+.faculty-card__media {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-bottom: 1px solid var(--hairline);
+  background-color: var(--surface-secondary);
+}
+
+.faculty-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.faculty-card__body {
+  padding: var(--space-5);
+}
+
+/* Methodology numbered sequence */
+.process-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.process-list__item {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.process-list__num {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--eyebrow-surface);
+  font-weight: 600;
+}
+
+/* Two-step enquiry indicator */
+.step-indicator {
+  display: flex;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.step-indicator__item {
+  color: var(--ink-secondary);
+}
+
+.step-indicator__item--active {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+/* Legal Document Prose */
+.legal-prose {
+  max-width: 68ch;
+}
+
+.legal-prose h2 {
+  margin-top: var(--space-7);
+  font-size: var(--text-2xl);
+}
+
+.legal-prose ul {
+  padding-left: 1.25rem;
+}
+
+.legal-prose li + li {
+  margin-top: 0.45rem;
+}

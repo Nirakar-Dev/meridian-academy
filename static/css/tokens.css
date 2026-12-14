@@ -1,0 +1,138 @@
+/* Meridian Academy of Sciences — Disciplined Brand Color Tokens
+ * Light & Dark themes with verified WCAG 2.1 AA contrast pairings.
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core Surfaces */
+  --canvas: #FFFFFF;
+  --surface-secondary: #FAF9F6;
+  --surface-authority: #0B162C; /* Navbar, Footer, Featured Results Band */
+
+  /* Typography / Ink */
+  --ink-primary: #0B162C;
+  --ink-secondary: #475467;
+  --ink-inverse: #FFFFFF;
+  --ink-inverse-muted: #CBD5E1;
+  --mist: #CBD5E1;
+
+  /* Structural Hairlines */
+  --hairline: rgba(11, 22, 44, 0.14);
+  --hairline-strong: rgba(11, 22, 44, 0.28);
+  --hairline-inverse: rgba(203, 213, 225, 0.20);
+  --hairline-gold: #D49B2A;
+
+  /* Brand Accents (Strict restraint <10% viewport) */
+  --cta: #E85D04;
+  --cta-hover: #C94D00;
+  --cta-ink: #0B162C;       /* 5.15:1 on #E85D04 (AA) */
+  --cta-hover-ink: #FFFFFF; /* 4.62:1 on #C94D00 (AA) */
+
+  --accent-blue: #102A8F;   /* 12.00:1 on #FFFFFF, 11.40:1 on #FAF9F6 */
+  --gold: #D49B2A;          /* 7.31:1 on #0B162C & #0F1829; borders/badges */
+  --eyebrow-surface: #102A8F;
+  --eyebrow-authority: #D49B2A;
+
+  --danger: #B42318;
+  --success: #166534;
+
+  /* Typography */
+  --font-serif: "Newsreader", "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.35rem;
+  --text-4xl: clamp(2.25rem, 4.2vw, 3.35rem);
+
+  /* Spacing & architectural rhythm */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --section-gap: 6rem;
+  --container-max: 76rem;
+  --measure: 64ch;
+
+  /* Focus ring */
+  --focus-ring: 2px solid var(--accent-blue);
+  --focus-offset: 3px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas: #080E1A;
+  --surface-secondary: #0F1829;
+  --surface-authority: #050912;
+
+  --ink-primary: #F4F6F9;
+  --ink-secondary: #CBD5E1;
+  --ink-inverse: #FFFFFF;
+  --ink-inverse-muted: #CBD5E1;
+  --mist: #334155;
+
+  --hairline: rgba(244, 246, 249, 0.16);
+  --hairline-strong: rgba(244, 246, 249, 0.34);
+  --hairline-inverse: rgba(203, 213, 225, 0.20);
+  --hairline-gold: #D49B2A;
+
+  --cta: #E85D04;
+  --cta-hover: #C94D00;
+  --cta-ink: #0B162C;
+  --cta-hover-ink: #FFFFFF;
+
+  --accent-blue: #7CA0FF;
+  --gold: #D49B2A;
+  --eyebrow-surface: #D49B2A;
+  --eyebrow-authority: #D49B2A;
+
+  --danger: #F97066;
+  --success: #4ADE80;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --canvas: #080E1A;
+    --surface-secondary: #0F1829;
+    --surface-authority: #050912;
+
+    --ink-primary: #F4F6F9;
+    --ink-secondary: #CBD5E1;
+    --ink-inverse: #FFFFFF;
+    --ink-inverse-muted: #CBD5E1;
+    --mist: #334155;
+
+    --hairline: rgba(244, 246, 249, 0.16);
+    --hairline-strong: rgba(244, 246, 249, 0.34);
+    --hairline-inverse: rgba(203, 213, 225, 0.20);
+    --hairline-gold: #D49B2A;
+
+    --cta: #E85D04;
+    --cta-hover: #C94D00;
+    --cta-ink: #0B162C;
+    --cta-hover-ink: #FFFFFF;
+
+    --accent-blue: #7CA0FF;
+    --gold: #D49B2A;
+    --eyebrow-surface: #D49B2A;
+    --eyebrow-authority: #D49B2A;
+
+    --danger: #F97066;
+    --success: #4ADE80;
+  }
+}

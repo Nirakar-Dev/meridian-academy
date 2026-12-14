@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section section--compact section--surface">
+  <div class="container">
+    <span class="kicker">Demo Template · Legal Review Required</span>
+    <h1>Terms &amp; Conditions (Demonstration Template)</h1>
+    <p class="mono muted" style="font-size:var(--text-xs);margin-bottom:0;">
+      Template Version: {{ site_settings.policy_version }} · Software prototype evaluation only.
+    </p>
+  </div>
+</section>
+
+<section class="section section--last">
+  <div class="container legal-prose">
+    <div class="status-banner" role="note" style="margin-bottom:var(--space-6);">
+      <strong>DEMO TEMPLATE NOTICE:</strong> These Terms &amp; Conditions are placeholder demonstration copy requiring review by legal counsel prior to any real-world institutional rollout.
+    </div>
+
+    <h2>1. Nature of This Prototype</h2>
+    <p>
+      {{ site_settings.institution_name }} is a fictional academic brand created to evaluate software architecture, accessibility, security, and design quality. All courses, schedules, batch sizes, faculty biographies, and 2024–2026 results are illustrative demonstration records.
+    </p>
+
+    <h2>2. No Guarantee of Academic Outcomes</h2>
+    <p>
+      Illustrative results published in this prototype do not represent real candidates or promised examination ranks. Any real academic institution adopting this platform must publish only verified, auditable student outcomes with appropriate disclosures.
+    </p>
+
+    <h2>3. Acceptable Use</h2>
+    <p>
+      Automated scraping, spam submissions, credential testing outside authorized local admin accounts, or attempts to bypass rate limits and security controls are prohibited.
+    </p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,133 @@
+/* Meridian Academy — Deliberate Mobile & Tablet Responsive Rules */
+
+@media (max-width: 960px) {
+  :root {
+    --section-gap: 4.25rem;
+  }
+
+  .grid-asymmetric,
+  .grid-asymmetric--reverse,
+  .grid-editorial-split,
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .faculty-grid,
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Deliberate mobile navigation drawer */
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .primary-nav {
+    position: relative;
+  }
+
+  .primary-nav__list {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.75rem);
+    min-width: 15.5rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background-color: var(--surface-authority);
+    border: 1px solid var(--hairline-gold);
+    padding: 0.5rem 0;
+    z-index: 80;
+  }
+
+  .primary-nav__list.is-open {
+    display: flex;
+  }
+
+  .primary-nav__link {
+    display: block;
+    padding: 0.75rem 1.1rem;
+    border-bottom: 1px solid var(--hairline-inverse);
+  }
+
+  .primary-nav__list li:last-child .primary-nav__link {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: var(--space-4);
+  }
+
+  .brand-link__name {
+    font-size: 0.98rem;
+  }
+
+  .brand-link__sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+
+  body {
+    padding-bottom: 4.25rem; /* Space for mobile sticky contact bar */
+  }
+
+  .course-grid,
+  .faculty-grid,
+  .grid-2,
+  .grid-3,
+  .hero__facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .process-list__item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  .floating-whatsapp {
+    display: none;
+  }
+
+  .mobile-contact-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background-color: var(--canvas);
+    border-top: 1px solid var(--ink-primary);
+  }
+
+  .mobile-contact-bar__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--ink-primary);
+    border-right: 1px solid var(--hairline);
+  }
+
+  .mobile-contact-bar__item:last-child {
+    border-right: 0;
+    background-color: var(--cta);
+    color: var(--cta-ink);
+  }
+
+  .cookie-banner {
+    bottom: 4.25rem;
+  }
+}

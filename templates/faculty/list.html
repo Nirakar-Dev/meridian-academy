@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section section--compact section--surface">
+  <div class="container">
+    <span class="kicker">Fictional Faculty Directory</span>
+    <h1>Academic Mentors (Demonstration Profiles)</h1>
+    <p class="muted">
+      All six faculty profiles, academic backgrounds, and experience figures below are fictional illustrative examples created solely for software demonstration. No real faculty members or verified institutional degrees are implied.
+    </p>
+
+    <nav aria-label="Filter faculty by subject" style="display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-5);">
+      <a class="btn {% if not selected_subject %}btn--primary{% else %}btn--secondary{% endif %} btn--compact" href="{% url 'core:faculty' %}">
+        All Subjects
+      </a>
+      {% for val, label in subject_choices %}
+      <a class="btn {% if selected_subject == val %}btn--primary{% else %}btn--secondary{% endif %} btn--compact" href="{% url 'core:faculty' %}?subject={{ val }}">
+        {{ label }}
+      </a>
+      {% endfor %}
+    </nav>
+  </div>
+</section>
+
+<section class="section section--last">
+  <div class="container">
+    <div class="faculty-grid">
+      {% for member in faculty_list %}
+      <article class="faculty-card">
+        <div class="faculty-card__media">
+          {% if member.portrait_image %}
+          <img
+            src="{{ member.portrait_image.url }}"
+            alt="{{ member.portrait_alt }}"
+            width="640"
+            height="800"
+            loading="{% if forloop.counter <= 3 %}eager{% else %}lazy{% endif %}"
+          >
+          {% endif %}
+        </div>
+        <div class="faculty-card__body stack-sm">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);">
+            <span class="tag">{{ member.get_subject_display }}</span>
+            <span class="mono muted" style="font-size:var(--text-xs);">{{ member.illustrative_experience_years }} yrs (Demo)</span>
+          </div>
+          <h2 style="font-size:var(--text-xl);margin:0;">{{ member.full_name }}</h2>
+          <p class="muted" style="font-size:var(--text-xs);margin:0;">{{ member.fictional_designation }}</p>
+          <p style="font-size:var(--text-sm);margin:0;"><strong>Specialty:</strong> {{ member.subject_specialty }}</p>
+          <p class="muted" style="font-size:var(--text-xs);margin:0;">{{ member.fictional_background }}</p>
+        </div>
+      </article>
+      {% empty %}
+      <p>No faculty demonstration profiles matched that subject filter.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

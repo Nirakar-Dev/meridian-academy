@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section section--compact section--surface">
+  <div class="container">
+    <span class="kicker">Illustrative Outcomes Ledger · 2024–2026</span>
+    <h1>Demonstration Results Archive</h1>
+    <p class="muted">
+      Notice: Every record below represents fictional demonstration data for prototype evaluation. None of these outcomes represent real students, real AIR ranks, or verified institutional results.
+    </p>
+
+    <form method="get" action="{% url 'core:results' %}" class="filter-bar" style="margin-top:var(--space-5);margin-bottom:0;" aria-label="Filter demonstration results">
+      <div class="field">
+        <label class="field__label" for="result-category">Examination Category</label>
+        <select id="result-category" class="field__select" name="category">
+          <option value="">All Categories</option>
+          {% for val, label in category_choices %}
+          <option value="{{ val }}" {% if selected_category == val %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="result-year">Year</label>
+        <select id="result-year" class="field__select" name="year">
+          <option value="">All Years (2024–2026)</option>
+          {% for yr in year_choices %}
+          <option value="{{ yr }}" {% if selected_year == yr %}selected{% endif %}>{{ yr }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div style="display:flex;gap:var(--space-2);flex-wrap:wrap;">
+        <button type="submit" class="btn btn--primary">Filter Ledger</button>
+        <a class="btn btn--secondary" href="{% url 'core:results' %}">Reset</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section section--last">
+  <div class="container">
+    {% if results_list %}
+    <div class="table-wrap">
+      <table class="ledger-table">
+        <caption class="sr-only">Fictional illustrative results from 2024 to 2026</caption>
+        <thead>
+          <tr>
+            <th scope="col">Student (Demo)</th>
+            <th scope="col">Category</th>
+            <th scope="col">Examination</th>
+            <th scope="col">Year</th>
+            <th scope="col">Illustrative Result</th>
+            <th scope="col">Programme Enrolled</th>
+            <th scope="col">Disclosure</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in results_list %}
+          <tr>
+            <td><strong>{{ item.student_demo_name }}</strong></td>
+            <td><span class="tag">{{ item.get_exam_category_display }}</span></td>
+            <td>{{ item.examination_name }}</td>
+            <td class="mono">{{ item.year }}</td>
+            <td><span class="badge--rank">{{ item.illustrative_result }}</span></td>
+            <td><a href="{{ item.course.get_absolute_url }}">{{ item.course.title }}</a></td>
+            <td class="muted" style="font-size:var(--text-xs);">{{ item.demo_disclosure }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="editorial-box editorial-box--surface">
+      <h2 style="font-size:var(--text-xl);">No illustrative records match that selection</h2>
+      <p class="muted">Adjust the category or year filter to view all twelve demonstration records.</p>
+      <a class="btn btn--secondary" href="{% url 'core:results' %}">Reset Filters</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+<aside
+  id="cookie-consent-banner"
+  class="cookie-banner"
+  role="dialog"
+  aria-labelledby="cookie-banner-title"
+  aria-describedby="cookie-banner-desc"
+  hidden
+>
+  <div class="cookie-banner__inner">
+    <div>
+      <p id="cookie-banner-title" class="mono" style="font-size:0.75rem;font-weight:700;margin-bottom:0.25rem;">
+        COOKIE &amp; ANALYTICS CONSENT (DEMO)
+      </p>
+      <p id="cookie-banner-desc" style="font-size:var(--text-sm);margin-bottom:0;">
+        Essential functions (including CSRF protection and theme display) operate without tracking cookies. Optional analytics scripts remain disabled unless you select Accept Analytics.
+        <a href="{% url 'core:cookie_policy' %}">Review Cookie Policy</a>.
+      </p>
+    </div>
+    <div class="cookie-banner__actions">
+      <button id="cookie-essential-btn" type="button" class="btn btn--secondary btn--compact">
+        Essential Only
+      </button>
+      <button id="cookie-accept-btn" type="button" class="btn btn--primary btn--compact">
+        Accept Analytics
+      </button>
+    </div>
+  </div>
+</aside>

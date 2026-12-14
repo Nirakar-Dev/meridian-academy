@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<body style="font-family:sans-serif;color:#0B162C;background:#FFFFFF;padding:24px;">
+  <p style="font-family:monospace;font-size:12px;color:#C84B00;margin:0 0 8px;">DEMO PROTOTYPE NOTIFICATION</p>
+  <h2 style="margin:0 0 16px;">{{ site_settings.institution_name }} — Admissions Enquiry</h2>
+  <table style="border-collapse:collapse;width:100%;max-width:600px;">
+    <tr><td style="padding:6px 0;border-bottom:1px solid #CBD5E1;"><strong>Reference</strong></td><td style="padding:6px 0;border-bottom:1px solid #CBD5E1;">{{ lead.public_reference }}</td></tr>
+    <tr><td style="padding:6px 0;border-bottom:1px solid #CBD5E1;"><strong>Status</strong></td><td style="padding:6px 0;border-bottom:1px solid #CBD5E1;">{{ lead.get_status_display }}</td></tr>
+    <tr><td style="padding:6px 0;border-bottom:1px solid #CBD5E1;"><strong>Student</strong></td><td style="padding:6px 0;border-bottom:1px solid #CBD5E1;">{{ lead.student_name }}</td></tr>
+    <tr><td style="padding:6px 0;border-bottom:1px solid #CBD5E1;"><strong>Guardian Phone</strong></td><td style="padding:6px 0;border-bottom:1px solid #CBD5E1;">{{ lead.guardian_phone }}</td></tr>
+    <tr><td style="padding:6px 0;border-bottom:1px solid #CBD5E1;"><strong>Programme</strong></td><td style="padding:6px 0;border-bottom:1px solid #CBD5E1;">{{ lead.course_interest_label|default:"General" }}</td></tr>
+    <tr><td style="padding:6px 0;border-bottom:1px solid #CBD5E1;"><strong>Class / Mode</strong></td><td style="padding:6px 0;border-bottom:1px solid #CBD5E1;">{{ lead.student_class|default:"Pending Step 2" }} · {{ lead.get_preferred_mode_display|default:"Pending Step 2" }}</td></tr>
+    <tr><td style="padding:6px 0;border-bottom:1px solid #CBD5E1;"><strong>Consent</strong></td><td style="padding:6px 0;border-bottom:1px solid #CBD5E1;">Confirmed ({{ lead.policy_version }}) at {{ lead.consent_timestamp|date:"c" }}</td></tr>
+  </table>
+</body>
+</html>

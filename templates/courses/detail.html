@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block structured_data %}
+<script type="application/ld+json">{{ course_jsonld }}</script>
+{% endblock %}
+
+{% block content %}
+<section class="section section--compact section--surface">
+  <div class="container">
+    <p class="mono muted" style="font-size:var(--text-xs);margin-bottom:var(--space-3);">
+      <a href="{% url 'core:courses' %}">Programmes</a> / {{ course.get_programme_category_display }}
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-4);">
+      <span class="tag">{{ course.get_programme_category_display }}</span>
+      <span class="tag">{{ course.get_mode_display }}</span>
+      <span class="tag">Demo Schedule &amp; Cap</span>
+    </div>
+    <h1>{{ course.title }}</h1>
+    <p class="muted" style="font-size:var(--text-lg);">{{ course.subtitle }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-asymmetric">
+    <div class="stack-lg">
+      <div>
+        <span class="kicker">Syllabus Breakdown (Illustrative)</span>
+        <h2>Core Academic Modules</h2>
+        <div class="stack-md">
+          {% for block in course.syllabus_breakdown %}
+          <div class="editorial-box">
+            <h3 style="font-size:var(--text-lg);margin-bottom:var(--space-3);">{{ block.subject }}</h3>
+            <ul style="margin:0;padding-left:1.2rem;">
+              {% for topic in block.topics %}
+              <li>{{ topic }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="editorial-panel">
+        <h2 style="font-size:var(--text-2xl);">Teaching Structure</h2>
+        <p>{{ course.teaching_structure }}</p>
+      </div>
+
+      <div class="editorial-panel">
+        <h2 style="font-size:var(--text-2xl);">Assessments &amp; Diagnostics</h2>
+        <p>{{ course.assessments }}</p>
+      </div>
+
+      <div class="editorial-panel">
+        <h2 style="font-size:var(--text-2xl);">Study Material</h2>
+        <p style="margin-bottom:0;">{{ course.study_material }}</p>
+      </div>
+    </div>
+
+    <aside class="editorial-box editorial-box--surface stack-md" aria-label="Programme specification summary">
+      <div>
+        <span class="kicker">Illustrative Specifications</span>
+        <h2 style="font-size:var(--text-xl);">Batch Overview (Demo)</h2>
+      </div>
+
+      <dl style="margin:0;display:grid;gap:var(--space-4);">
+        <div>
+          <dt class="mono muted" style="font-size:var(--text-xs);">ELIGIBILITY</dt>
+          <dd style="margin:0.2rem 0 0;">{{ course.eligibility }}</dd>
+        </div>
+        <div>
+          <dt class="mono muted" style="font-size:var(--text-xs);">DURATION</dt>
+          <dd style="margin:0.2rem 0 0;">{{ course.duration }}</dd>
+        </div>
+        <div>
+          <dt class="mono muted" style="font-size:var(--text-xs);">ILLUSTRATIVE SCHEDULE</dt>
+          <dd style="margin:0.2rem 0 0;">{{ course.batch_schedule }}</dd>
+        </div>
+        <div>
+          <dt class="mono muted" style="font-size:var(--text-xs);">DELIVERY MODE &amp; DEMO CAP</dt>
+          <dd style="margin:0.2rem 0 0;">{{ course.get_mode_display }} · Up to {{ course.batch_size_cap }} students (Illustrative)</dd>
+        </div>
+      </dl>
+
+      <div class="stack-sm" style="padding-top:var(--space-4);border-top:1px solid var(--hairline);">
+        <a class="btn btn--primary" href="{% url 'core:contact' %}?course={{ course.slug }}#admissions-enquiry">
+          Enquire for This Programme
+        </a>
+        <a
+          class="btn btn--secondary"
+          href="{% url 'core:prospectus_download' %}"
+          data-analytics-event="brochure_download"
+        >
+          Download 2026 Prospectus (PDF)
+        </a>
+      </div>
+
+      <p class="muted mono" style="font-size:var(--text-xs);margin-bottom:0;">
+        DEMO NOTICE: Batch timings and seat caps are fictional placeholder examples, not live schedules.
+      </p>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--surface section--last">
+  <div class="container">
+    <span class="kicker">Further Tracks</span>
+    <h2 style="margin-bottom:var(--space-5);">Other Demonstration Programmes</h2>
+    <div class="grid-3">
+      {% for item in related_courses %}
+      <article class="editorial-box">
+        <span class="tag">{{ item.get_programme_category_display }}</span>
+        <h3 style="font-size:var(--text-lg);margin-top:var(--space-3);">{{ item.title }}</h3>
+        <p class="muted" style="font-size:var(--text-sm);">{{ item.duration }}</p>
+        <a href="{{ item.get_absolute_url }}">Inspect programme &rarr;</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

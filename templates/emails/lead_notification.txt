@@ -1,0 +1,17 @@
+{% autoescape off %}DEMO PROTOTYPE NOTIFICATION — {{ site_settings.institution_name }}
+
+Public Reference: {{ lead.public_reference }}
+Enquiry Status: {{ lead.get_status_display }}
+Student Name: {{ lead.student_name }}
+Guardian Phone: {{ lead.guardian_phone }}
+Programme Interest: {{ lead.course_interest_label|default:"General" }}
+Current Class: {{ lead.student_class|default:"Pending Step 2" }}
+Preferred Mode: {{ lead.get_preferred_mode_display|default:"Pending Step 2" }}
+Email: {{ lead.email|default:"Not provided" }}
+Message: {{ lead.message|default:"None" }}
+
+Consent Confirmed: {{ lead.consent_confirmed }} at {{ lead.consent_timestamp|date:"c" }}
+Policy Version: {{ lead.policy_version }}
+Source Page: {{ lead.source_page|default:"Direct" }}
+UTM: {{ lead.utm_source|default:"-" }} / {{ lead.utm_medium|default:"-" }} / {{ lead.utm_campaign|default:"-" }}{% endautoescape %}
+

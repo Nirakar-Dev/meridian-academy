@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section section--compact section--surface">
+  <div class="container">
+    <span class="kicker">Draft Template · Legal Review Required</span>
+    <h1>Fee &amp; Refund Policy (Draft Template)</h1>
+    <p class="mono muted" style="font-size:var(--text-xs);margin-bottom:0;">
+      Template Version: {{ site_settings.policy_version }} · Non-binding demonstration draft.
+    </p>
+  </div>
+</section>
+
+<section class="section section--last">
+  <div class="container legal-prose">
+    <div class="status-banner status-banner--error" role="note" style="margin-bottom:var(--space-6);">
+      <strong>DRAFT TEMPLATE — LEGAL REVIEW REQUIRED:</strong> This document is a structural placeholder only. It does not reflect an active fee schedule or legally vetted refund policy. No online payments are processed on this demonstration website.
+    </div>
+
+    <h2>1. Purpose of This Draft Template</h2>
+    <p>
+      Any coaching institution operating in India should publish transparent, fair, pro-rata refund terms aligned with applicable consumer protection rules prior to accepting enrolment fees.
+    </p>
+
+    <h2>2. Illustrative Policy Clauses (Placeholder Structure)</h2>
+    <ul>
+      <li><strong>Registration &amp; Study Material:</strong> To be specified by institutional finance and legal teams.</li>
+      <li><strong>Pro-Rata Withdrawal Window:</strong> Placeholder clauses defining notice periods and attended-session deductions must be drafted with legal counsel.</li>
+      <li><strong>Refund Processing Timeline:</strong> Specify exact banking turnaround days and written acknowledgement procedures.</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

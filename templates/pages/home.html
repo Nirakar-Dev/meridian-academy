@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block structured_data %}
+<script type="application/ld+json">{{ org_jsonld }}</script>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container grid-asymmetric">
+    <div>
+      <span class="kicker">Fictional Academic Institution · Demonstration Prototype</span>
+      <h1>Disciplined preparation in Mathematics, Physics &amp; Chemistry.</h1>
+      <p class="hero__lead">
+        {{ site_settings.institution_name }} models a calm, research-oriented coaching curriculum for Classes 9–12 and JEE aspirants—built around small cohorts, derivation-first instruction, and diagnostic assessment.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="{% url 'core:contact' %}#admissions-enquiry">
+          Begin Admissions Enquiry
+        </a>
+        <a class="btn btn--secondary" href="{% url 'core:courses' %}">
+          Explore 2026 Programmes
+        </a>
+        <a
+          class="btn btn--secondary"
+          href="{% url 'core:prospectus_download' %}"
+          data-analytics-event="brochure_download"
+        >
+          Prospectus (PDF)
+        </a>
+      </div>
+
+      <div class="hero__facts" aria-label="Illustrative institutional structure">
+        <div>
+          <span class="hero__fact-label">Tracks (Demo)</span>
+          <span class="hero__fact-value">Classes 9–12 &amp; JEE</span>
+        </div>
+        <div>
+          <span class="hero__fact-label">Cohort Cap (Demo)</span>
+          <span class="hero__fact-value">24–34 Students</span>
+        </div>
+        <div>
+          <span class="hero__fact-label">Delivery Modes</span>
+          <span class="hero__fact-value">Offline &amp; Hybrid</span>
+        </div>
+      </div>
+    </div>
+
+    <figure class="figure-plate">
+      <img
+        src="{% static 'images/campus-atrium.webp' %}"
+        alt="Architectural geometric study plate representing Meridian Academy of Sciences demonstration curriculum"
+        width="1280"
+        height="800"
+        loading="eager"
+        fetchpriority="high"
+      >
+      <figcaption class="figure-plate__caption">
+        FIG 01 · Architectural Study Plate (Original Demo Asset) — No fabricated campus photography.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section--authority">
+  <div class="container grid-editorial-split">
+    <div>
+      <span class="kicker">Illustrative Ledger</span>
+      <h2>2024–2026 Demonstration Outcomes</h2>
+      <p class="muted">
+        All results displayed in this prototype belong to fictional demonstration students and exist solely to illustrate institutional reporting.
+      </p>
+      <a class="btn btn--secondary" href="{% url 'core:results' %}">View Full Results Ledger</a>
+    </div>
+
+    <div>
+      <div class="table-wrap">
+        <table class="ledger-table">
+          <caption class="sr-only">Featured illustrative demonstration outcomes</caption>
+          <thead>
+            <tr>
+              <th scope="col">Demo Student</th>
+              <th scope="col">Examination</th>
+              <th scope="col">Year</th>
+              <th scope="col">Illustrative Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in featured_results %}
+            <tr>
+              <td>
+                <strong>{{ item.student_demo_name }}</strong><br>
+                <span class="muted" style="font-size:var(--text-xs);">{{ item.course.title }}</span>
+              </td>
+              <td>{{ item.examination_name }}</td>
+              <td class="mono">{{ item.year }}</td>
+              <td><span class="badge--rank">{{ item.illustrative_result }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted mono" style="font-size:var(--text-xs);margin-top:var(--space-3);margin-bottom:0;">
+        DISCLOSURE: Illustrative demonstration data only — not real student ranks or verified institutional achievements.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-editorial-split" style="margin-bottom:var(--space-6);">
+      <div>
+        <span class="kicker">Academic Programmes</span>
+        <h2>Structured Pathways</h2>
+      </div>
+      <div>
+        <p class="muted">
+          Eight demonstration programmes spanning Foundation (Classes 9–10), Senior Secondary (Classes 11–12), JEE Main, JEE Advanced Integrated, and Rank Booster cohorts.
+        </p>
+        <a href="{% url 'core:courses' %}">Browse and filter all 8 programmes &rarr;</a>
+      </div>
+    </div>
+
+    <div class="course-grid">
+      {% for course in featured_courses %}
+      <article class="course-card">
+        <div>
+          <div class="course-card__top">
+            <span class="tag">{{ course.get_programme_category_display }}</span>
+            <span class="mono muted" style="font-size:var(--text-xs);">{{ course.get_mode_display }} · Cap {{ course.batch_size_cap }} (Demo)</span>
+          </div>
+          <h3 style="font-size:var(--text-xl);">
+            <a href="{{ course.get_absolute_url }}" style="text-decoration:none;color:inherit;">
+              {{ course.title }}
+            </a>
+          </h3>
+          <p class="muted" style="font-size:var(--text-sm);">{{ course.subtitle }}</p>
+        </div>
+        <div class="course-card__footer">
+          <span class="mono muted" style="font-size:var(--text-xs);">{{ course.duration }}</span>
+          <a class="btn btn--secondary btn--compact" href="{{ course.get_absolute_url }}">
+            View Syllabus &amp; Schedule
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container grid-asymmetric--reverse">
+    <figure class="figure-plate">
+      <img
+        src="{% static 'images/study-atelier.webp' %}"
+        alt="Academic workshop and diagnostic assessment cadence illustration"
+        width="960"
+        height="720"
+        loading="lazy"
+      >
+      <figcaption class="figure-plate__caption">
+        FIG 02 · Weekly Problem Workshop &amp; Diagnostic Review Cycle (Demo).
+      </figcaption>
+    </figure>
+
+    <div>
+      <span class="kicker">Teaching Methodology</span>
+      <h2>Four-Stage Preparation Cadence</h2>
+      <p class="muted">
+        Instead of passive lecture marathons, each demo cohort follows a repeatable weekly cycle linking concept derivation with post-test error dissection.
+      </p>
+
+      <ol class="process-list">
+        <li class="process-list__item">
+          <span class="process-list__num">STAGE 01</span>
+          <div>
+            <h3 style="font-size:var(--text-lg);margin-bottom:var(--space-1);">First-Principles Instruction</h3>
+            <p class="muted" style="font-size:var(--text-sm);margin-bottom:0;">
+              Core theorems in Mathematics, Physics, and Chemistry derived before introducing shortcut heuristics.
+            </p>
+          </div>
+        </li>
+        <li class="process-list__item">
+          <span class="process-list__num">STAGE 02</span>
+          <div>
+            <h3 style="font-size:var(--text-lg);margin-bottom:var(--space-1);">Graded Problem Workshops</h3>
+            <p class="muted" style="font-size:var(--text-sm);margin-bottom:0;">
+              Supervised problem-solving blocks separating conceptual gaps from algebraic or reading slips.
+            </p>
+          </div>
+        </li>
+        <li class="process-list__item">
+          <span class="process-list__num">STAGE 03</span>
+          <div>
+            <h3 style="font-size:var(--text-lg);margin-bottom:var(--space-1);">Diagnostic Testing</h3>
+            <p class="muted" style="font-size:var(--text-sm);margin-bottom:0;">
+              Bi-weekly cumulative evaluations mirroring CBSE descriptive and JEE objective exam patterns.
+            </p>
+          </div>
+        </li>
+        <li class="process-list__item">
+          <span class="process-list__num">STAGE 04</span>
+          <div>
+            <h3 style="font-size:var(--text-lg);margin-bottom:var(--space-1);">Structured Error Logs</h3>
+            <p class="muted" style="font-size:var(--text-sm);margin-bottom:0;">
+              Individual mistake classification reviewed periodically with mentors and parents/guardians.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-editorial-split" style="margin-bottom:var(--space-6);">
+      <div>
+        <span class="kicker">Fictional Faculty Preview</span>
+        <h2>Subject Mentors (Demo)</h2>
+      </div>
+      <div>
+        <p class="muted">
+          Representative profiles illustrating how subject leadership in Physics, Mathematics, and Chemistry is structured. All names and academic credentials are fictional.
+        </p>
+        <a href="{% url 'core:faculty' %}">View all 6 fictional faculty profiles &rarr;</a>
+      </div>
+    </div>
+
+    <div class="faculty-grid">
+      {% for member in featured_faculty %}
+      <article class="faculty-card">
+        <div class="faculty-card__media">
+          {% if member.portrait_image %}
+          <img
+            src="{{ member.portrait_image.url }}"
+            alt="{{ member.portrait_alt }}"
+            width="640"
+            height="800"
+            loading="lazy"
+          >
+          {% endif %}
+        </div>
+        <div class="faculty-card__body">
+          <span class="tag">{{ member.get_subject_display }}</span>
+          <h3 style="font-size:var(--text-lg);margin-top:var(--space-3);margin-bottom:var(--space-1);">
+            {{ member.full_name }}
+          </h3>
+          <p class="muted" style="font-size:var(--text-xs);margin-bottom:var(--space-2);">
+            {{ member.fictional_designation }}
+          </p>
+          <p style="font-size:var(--text-sm);margin-bottom:0;">
+            {{ member.subject_specialty }} · {{ member.illustrative_experience_years }} yrs (Demo)
+          </p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface section--last">
+  <div class="container grid-asymmetric">
+    <div>
+      <span class="kicker">Admissions Intake (Demo)</span>
+      <h2>Schedule an Illustrative Counselling Conversation</h2>
+      <p class="muted">
+        Explore how two-step parent-consented lead registration, PostgreSQL persistence, dry-run CRM syncing, and prospectus delivery work together in this prototype.
+      </p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;">
+      <a class="btn btn--primary" href="{% url 'core:contact' %}#admissions-enquiry">Open Enquiry Form</a>
+      <a class="btn btn--secondary" href="{% url 'core:about' %}">Read Academic Standards</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

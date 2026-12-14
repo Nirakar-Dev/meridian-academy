@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block structured_data %}
+<script type="application/ld+json">{{ org_jsonld }}</script>
+{% endblock %}
+
+{% block content %}
+<section class="section section--compact section--surface">
+  <div class="container">
+    <span class="kicker">About the Demonstration Institution</span>
+    <h1>Academic Philosophy &amp; Standards</h1>
+    <p class="muted" style="font-size:var(--text-lg);">
+      {{ site_settings.institution_name }} is a fictional academic institution constructed to demonstrate how a serious Mathematics, Physics, and Chemistry coaching institute can present its pedagogy online without inflated claims.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-editorial-split">
+    <div>
+      <span class="kicker">01 · Philosophy</span>
+      <h2>Depth Before Speed</h2>
+    </div>
+    <div class="stack-md">
+      <p>
+        Competitive science examinations penalize fragile memorization. Our illustrative curriculum emphasizes physical intuition, mathematical proof, and mechanistic chemical reasoning before timed speed calibration.
+      </p>
+      <p class="muted">
+        In this prototype, every batch schedule, mentor note, and assessment cadence is illustrative demonstration material intended for institutional evaluation.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container grid-2">
+    <article class="editorial-box">
+      <span class="kicker">02 · Teaching Approach</span>
+      <h2 style="font-size:var(--text-2xl);">Derivation-Led Classrooms</h2>
+      <p class="muted">
+        Sessions allocate time to live derivation, counter-examples, and supervised problem dissection rather than uninterrupted slide projection.
+      </p>
+    </article>
+
+    <article class="editorial-box">
+      <span class="kicker">03 · Testing Methodology</span>
+      <h2 style="font-size:var(--text-2xl);">Cumulative Diagnostic Cycles</h2>
+      <p class="muted">
+        Bi-weekly evaluations blend newly covered chapters with older topics so retention decays are spotted early and corrected through structured error logs.
+      </p>
+    </article>
+
+    <article class="editorial-box">
+      <span class="kicker">04 · Batch Structure (Demo)</span>
+      <h2 style="font-size:var(--text-2xl);">Bounded Cohort Sizes</h2>
+      <p class="muted">
+        Illustrative cohort caps range between 24 and 34 learners per classroom so every notebook and test error sheet can be reviewed directly.
+      </p>
+    </article>
+
+    <article class="editorial-box">
+      <span class="kicker">05 · Academic Discipline &amp; Campus Standards</span>
+      <h2 style="font-size:var(--text-2xl);">Quiet Study Infrastructure</h2>
+      <p class="muted">
+        Fictional campus standards model quiet reading rooms, distraction-free mobile policies during problem labs, and scheduled parent-mentor progress updates.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="section section--last">
+  <div class="container grid-asymmetric">
+    <div>
+      <span class="kicker">Inspect the Prototype</span>
+      <h2>Explore Programmes or Test the Admissions Flow</h2>
+      <p class="muted">
+        Review the dynamic course catalogue, inspect the six fictional faculty profiles, or submit an illustrative parent-consented enquiry on the admissions page.
+      </p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;">
+      <a class="btn btn--primary" href="{% url 'core:courses' %}">View Programmes</a>
+      <a class="btn btn--secondary" href="{% url 'core:contact' %}">Admissions &amp; Contact</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

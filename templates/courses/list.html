@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="section section--compact section--surface">
+  <div class="container">
+    <span class="kicker">Academic Catalogue (Demo)</span>
+    <h1>Programmes &amp; Batch Tracks</h1>
+    <p class="muted">
+      Filter across Foundation, Classes 9–10, Classes 11–12, and JEE programmes in Offline or Hybrid delivery modes. All schedules and batch sizes are illustrative demonstration figures.
+    </p>
+  </div>
+</section>
+
+<section class="section section--last">
+  <div class="container">
+    <form id="course-filter-form" class="filter-bar" method="get" action="{% url 'core:courses' %}" aria-label="Filter academic programmes">
+      <div class="field">
+        <label class="field__label" for="filter-programme">Programme</label>
+        <select id="filter-programme" class="field__select" name="programme">
+          <option value="">All Programmes</option>
+          {% for val, label in programme_choices %}
+          <option value="{{ val }}" {% if selected_programme == val %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="filter-mode">Delivery Mode</label>
+        <select id="filter-mode" class="field__select" name="mode">
+          <option value="">All Modes</option>
+          {% for val, label in mode_choices %}
+          <option value="{{ val }}" {% if selected_mode == val %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div style="display:flex;gap:var(--space-2);flex-wrap:wrap;">
+        <button type="submit" class="btn btn--primary">Apply Filter</button>
+        <button id="filter-reset-btn" type="button" class="btn btn--secondary">Reset</button>
+      </div>
+    </form>
+
+    <p id="courses-result-count" class="mono muted" style="font-size:var(--text-xs);margin-bottom:var(--space-5);" role="status" aria-live="polite">
+      Showing {{ filtered_count }} of {{ courses|length }} demonstration programmes
+    </p>
+
+    <div class="course-grid">
+      {% for course in courses %}
+      <article
+        class="course-card"
+        data-course-card
+        data-programme="{{ course.programme_category }}"
+        data-mode="{{ course.mode }}"
+        {% if selected_programme and course.programme_category != selected_programme %}hidden{% elif selected_mode and course.mode != selected_mode %}hidden{% endif %}
+      >
+        <div>
+          <div class="course-card__top">
+            <span class="tag">{{ course.get_programme_category_display }}</span>
+            <span class="mono muted" style="font-size:var(--text-xs);">{{ course.get_mode_display }} · Cap {{ course.batch_size_cap }}</span>
+          </div>
+          <h2 style="font-size:var(--text-xl);">
+            <a href="{{ course.get_absolute_url }}" style="text-decoration:none;color:inherit;">
+              {{ course.title }}
+            </a>
+          </h2>
+          <p class="muted" style="font-size:var(--text-sm);">{{ course.subtitle }}</p>
+          <ul class="meta-list">
+            <li><strong>Eligibility:</strong> {{ course.eligibility }}</li>
+            <li><strong>Duration:</strong> {{ course.duration }}</li>
+          </ul>
+        </div>
+
+        <div class="course-card__footer">
+          <a href="{% url 'core:contact' %}?course={{ course.slug }}#admissions-enquiry" style="font-size:var(--text-sm);">
+            Enquire &rarr;
+          </a>
+          <a class="btn btn--secondary btn--compact" href="{{ course.get_absolute_url }}">
+            Programme Details
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div id="courses-empty-state" class="editorial-box editorial-box--surface" {% if filtered_count > 0 %}hidden{% endif %} style="margin-top:var(--space-6);">
+      <h2 style="font-size:var(--text-xl);">No matching programmes found</h2>
+      <p class="muted">
+        No demonstration programmes match the selected programme and mode combination. Clear the filters to inspect all available tracks.
+      </p>
+      <a class="btn btn--secondary" href="{% url 'core:courses' %}">Show All Programmes</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/course-filter.js' %}" defer></script>
+{% endblock %}

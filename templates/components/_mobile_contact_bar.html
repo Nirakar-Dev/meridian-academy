@@ -1,0 +1,17 @@
+<div class="mobile-contact-bar" role="region" aria-label="Quick admissions actions">
+  <a class="mobile-contact-bar__item" href="tel:{{ site_settings.demo_phone_href }}">
+    Call (Demo)
+  </a>
+  <a
+    class="mobile-contact-bar__item"
+    href="https://wa.me/{{ site_settings.demo_whatsapp_number }}?text=Hello%20Meridian%20Academy%20Demo%20Admissions"
+    target="_blank"
+    rel="noopener noreferrer"
+    data-analytics-event="whatsapp_click"
+  >
+    WhatsApp
+  </a>
+  <a class="mobile-contact-bar__item" href="{% url 'core:contact' %}#admissions-enquiry">
+    Enquire
+  </a>
+</div>

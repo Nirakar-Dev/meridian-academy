@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="section section--compact section--surface">
+  <div class="container">
+    <span class="kicker">Admissions &amp; Demo Contact</span>
+    <h1>Enquiries &amp; Fictional Campus Details</h1>
+    <p class="muted">
+      All phone numbers, email addresses, working hours, and campus details below are fictional placeholders for prototype demonstration. Submitting the form writes only to the local PostgreSQL database.
+    </p>
+  </div>
+</section>
+
+<section class="section section--last">
+  <div class="container grid-asymmetric">
+    <div>
+      {% include "components/_lead_form.html" %}
+    </div>
+
+    <div class="stack-md">
+      <div class="editorial-box editorial-box--surface stack-sm">
+        <span class="kicker">Fictional Campus Information</span>
+        <h2 style="font-size:var(--text-xl);margin-bottom:0;">{{ site_settings.institution_name }}</h2>
+        <p class="muted" style="font-size:var(--text-sm);margin-bottom:0;">
+          <strong>Demo Address:</strong><br>{{ site_settings.demo_address_line }}<br>{{ site_settings.demo_city_region }}
+        </p>
+        <p style="font-size:var(--text-sm);margin-bottom:0;">
+          <strong>Demo Telephone:</strong> <a href="tel:{{ site_settings.demo_phone_href }}">{{ site_settings.demo_phone_display }}</a><br>
+          <strong>Demo Email:</strong> <a href="mailto:{{ site_settings.demo_email }}">{{ site_settings.demo_email }}</a><br>
+          <strong>Working Hours:</strong> {{ site_settings.working_hours }}
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:var(--space-2);padding-top:var(--space-2);">
+          <a
+            class="btn btn--secondary btn--compact"
+            href="https://wa.me/{{ site_settings.demo_whatsapp_number }}?text=Hello%20Meridian%20Academy%20Demo%20Admissions"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-analytics-event="whatsapp_click"
+          >
+            WhatsApp Placeholder
+          </a>
+          <a
+            class="btn btn--secondary btn--compact"
+            href="{% url 'core:prospectus_download' %}"
+            data-analytics-event="brochure_download"
+          >
+            Download 2026 Prospectus (PDF)
+          </a>
+        </div>
+      </div>
+
+      <figure class="figure-plate">
+        <img
+          src="{% static 'images/campus-grid.svg' %}"
+          alt="Static architectural sector schematic representing fictional demo campus Plot 14"
+          width="640"
+          height="360"
+          loading="lazy"
+        >
+        <figcaption class="figure-plate__caption">
+          Static Campus Schematic (Demo) — External map embeds are never loaded automatically.
+        </figcaption>
+      </figure>
+
+      <div>
+        <button
+          id="load-external-map-btn"
+          type="button"
+          class="btn btn--secondary btn--compact"
+          aria-expanded="false"
+          aria-controls="external-map-container"
+        >
+          Click to Preview External Map Behaviour
+        </button>
+        <div id="external-map-container" style="margin-top:var(--space-3);" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/lead-form.js' %}" defer></script>
+{% endblock %}

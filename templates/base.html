@@ -1,0 +1,74 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ page_title|default:"Meridian Academy of Sciences — Demo Prototype" }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ meta_description|default:'Meridian Academy of Sciences — Fictional demonstration website for an academic Mathematics, Physics, Chemistry, and JEE preparation institute.' }}{% endblock %}">
+  <link rel="canonical" href="{% block canonical_url %}{{ canonical_url }}{% endblock %}">
+  {% if meta_robots %}<meta name="robots" content="{{ meta_robots }}">{% endif %}
+  {% if google_site_verification %}<meta name="google-site-verification" content="{{ google_site_verification }}">{% endif %}
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:site_name" content="{{ site_settings.institution_name }}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ page_title|default:site_settings.institution_name }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ meta_description|default:site_settings.tagline }}{% endblock %}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="{{ site_url }}{% static 'images/campus-atrium.webp' %}">
+
+  <!-- Pre-paint theme selection (no flash, independent of analytics consent) -->
+  <script>
+    (function () {
+      try {
+        var stored = window.localStorage.getItem("meridian_theme");
+        if (stored === "dark" || stored === "light") {
+          document.documentElement.setAttribute("data-theme", stored);
+          return;
+        }
+      } catch (_e) {}
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/brand-mark.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/layout.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pages.css' %}">
+  <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+  {% block extra_head %}{% endblock %}
+  {% block structured_data %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  {% include "components/_demo_banner.html" %}
+  {% include "components/_navbar.html" %}
+
+  <main id="main-content" tabindex="-1">
+    <noscript>
+      <div class="container" style="padding-top:1rem;">
+        <p class="status-banner status-banner--error" role="alert">
+          JavaScript appears disabled or blocked in this browser. Interactive theme switching, two-step enquiry submission, and cookie controls require JavaScript enabled for 127.0.0.1.
+        </p>
+      </div>
+    </noscript>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "components/_footer.html" %}
+  {% include "components/_floating_whatsapp.html" %}
+  {% include "components/_mobile_contact_bar.html" %}
+  {% include "components/_cookie_banner.html" %}
+
+  {{ analytics_config|json_script:"meridian-analytics-config" }}
+  <script src="{% static 'js/theme.js' %}" defer></script>
+  <script src="{% static 'js/main.js' %}" defer></script>
+  <script src="{% static 'js/cookie-consent.js' %}" defer></script>
+  <script src="{% static 'js/analytics.js' %}" defer></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

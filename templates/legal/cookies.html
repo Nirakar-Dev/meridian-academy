@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section section--compact section--surface">
+  <div class="container">
+    <span class="kicker">Demo Template · Consent Controls</span>
+    <h1>Cookie Policy &amp; Preference Management</h1>
+    <p class="mono muted" style="font-size:var(--text-xs);margin-bottom:0;">
+      Template Version: {{ site_settings.policy_version }} · Legal review required before production use.
+    </p>
+  </div>
+</section>
+
+<section class="section section--last">
+  <div class="container legal-prose">
+    <div class="status-banner" role="note" style="margin-bottom:var(--space-6);">
+      <strong>CONSENT ARCHITECTURE:</strong> Optional third-party analytics scripts (GA4 / Meta Pixel) are strictly blocked until a visitor explicitly selects <strong>Accept Analytics</strong>. Selecting <strong>Essential Only</strong> keeps all optional tracking scripts unloaded.
+    </div>
+
+    <h2>1. Essential Functionality</h2>
+    <ul>
+      <li><strong>CSRF &amp; Session Cookies:</strong> Standard Django security cookies required for form protection and admin authentication.</li>
+      <li><strong>Theme Preference:</strong> Stored strictly locally in browser <code>localStorage</code> under <code>meridian_theme</code> for display contrast only—never used for analytics or user tracking.</li>
+      <li><strong>Consent Choice:</strong> Stored as a minimal <code>meridian_consent</code> preference value (<code>essential</code> or <code>analytics</code>) without any tracking identifier.</li>
+    </ul>
+
+    <h2>2. Manage or Reset Cookie Preferences</h2>
+    <div class="editorial-box editorial-box--surface stack-sm" style="margin-top:var(--space-4);">
+      <p id="cookie-preference-status" style="margin-bottom:0;font-weight:600;" aria-live="polite">
+        Checking current preference…
+      </p>
+      <div>
+        <button id="reset-cookie-preferences-btn" type="button" class="btn btn--secondary btn--compact">
+          Reset Cookie Preferences
+        </button>
+      </div>
+      <p id="cookie-reset-feedback" class="muted mono" style="font-size:var(--text-xs);margin-bottom:0;" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+{% endblock %}
